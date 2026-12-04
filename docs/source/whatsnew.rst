@@ -41,7 +41,7 @@ Testing
 Documentation
 ^^^^^^^^^^^^^
 * Add reference to the original paper that developed the refraction
-  algorithm used by the NLR SPA solar position algorith.
+  algorithm used by the NLR SPA solar position algorithm.
   (:issue:`162`, :pull:`181`)
 
 
