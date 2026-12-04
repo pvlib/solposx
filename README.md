@@ -20,3 +20,11 @@ Contributions to the repository, e.g., bug fixes, improvements to the documentat
 
 ## License
 [BSD 3-clause](LICENSE).
+
+## Citing
+If you use solposx in published work, please cite:
+
+> Jensen, A. R., Sifnaios, I., Anderson, K., and Luis, E.
+> "solposx: A Python package for determining solar position and atmospheric refraction."
+> Journal of Open Source Software, 10(115), 9239, (2025).
+> doi: [10.21105/joss.09239](https://doi.org/10.21105/joss.09239).
