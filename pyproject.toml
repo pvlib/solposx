@@ -65,7 +65,7 @@ all = ["solposx[optional,test,doc]"]
 Documentation = "https://solposx.readthedocs.io"
 Issues = "https://github.com/pvlib/solposx/issues"
 Repository = "https://github.com/pvlib/solposx.git"
-Changelog = "https://github.com/pvlib/solposx/blob/main/docs/source/whatsnew.md"
+Changelog = "https://github.com/pvlib/solposx/blob/main/docs/source/whatsnew.rst"
 
 [tool.pytest.ini_options]
 addopts = "--cov=solposx --cov-fail-under=100 --cov-report=term-missing"
