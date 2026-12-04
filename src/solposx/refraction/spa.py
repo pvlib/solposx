@@ -11,6 +11,10 @@ def spa(elevation, pressure=101325.0, temperature=12.0, *, refraction_limit=-0.5
     elevation angle using the method described in Reda and Andreas's [1]_
     Solar Position Algorithm (SPA).
 
+    The function was originally developed by Thorsteinn Sæmundsson in 1986 [2]_ and
+    was developed by inverting the Bennet refraction function (which predicted true
+    elevation from refracted elevation).
+
     Parameters
     ----------
     elevation : array-like
@@ -40,11 +44,17 @@ def spa(elevation, pressure=101325.0, temperature=12.0, *, refraction_limit=-0.5
     where :math:`el` is the true solar elevation angle, :math:`P` is the annual average local
     air pressure, and :math:`T` is the annual average local air temperature.
 
+    See Also
+    --------
+    solposx.refraction.bennett
+
     References
     ----------
     .. [1] I. Reda and A. Andreas, "Solar Position Algorithm for Solar
        Radiation Applications (Revised)," NREL Report No. TP-560-34302, pp. 55,
        2008, :doi:`10.2172/15003974`.
+    .. [2] T. Sæmundsson, "Atmospheric refraction,"
+       Sky & Telescope, vol. 72, no. 1, p. 70, 1986.
     """  # noqa: E501
     pressure = pressure / 100  # convert from Pa to hPa/mbar
     # switch sets elevation when the sun is below the horizon
