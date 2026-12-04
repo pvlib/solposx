@@ -28,13 +28,12 @@ Changed
 * Change non-standard input parameters to be keyword-only in
   :py:func:`solposx.solarposition.michalsky`
   (:pull:`174`)
+* Explicitly list requests as a required dependency.
+  (:pull:`172`)
 
 Added
 ^^^^^
 * Add testing for Python 3.14. (:pull:`144`)
-* Add `requests` as a required dependency, which is used by
-  `solposx.solarposition.nasa_horizons()`.
-  (:pull:`172`)
 
 Testing
 ^^^^^^^
