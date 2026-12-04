@@ -28,6 +28,8 @@ Changed
 * Change non-standard input parameters to be keyword-only in
   :py:func:`solposx.solarposition.michalsky`
   (:pull:`174`)
+* Explicitly list requests as a required dependency.
+  (:pull:`172`)
 
 Added
 ^^^^^
