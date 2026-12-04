@@ -32,6 +32,9 @@ Changed
 Added
 ^^^^^
 * Add testing for Python 3.14. (:pull:`144`)
+* Add `requests` as a required dependency, which is used by
+  `solposx.solarposition.nasa_horizons()`.
+  (:pull:`172`)
 
 Testing
 ^^^^^^^
