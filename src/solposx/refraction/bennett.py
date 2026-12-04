@@ -30,6 +30,8 @@ def bennett(apparent_elevation, pressure=101325.0, temperature=12.0):
     The Bennet refraction algorithm calculates refraction from the apparent
     solar elevation angle, in contrast to most refraction algorithms, which
     calculate refraction from the unrefracted true solar elevation angle.
+    The :py:func:`solposx.refraction.spa` function is based on the Benett
+    function, but calculates refraction from the unrefracted elevation angle.
 
     Notes
     -----
@@ -41,6 +43,10 @@ def bennett(apparent_elevation, pressure=101325.0, temperature=12.0):
 
     where :math:`P` is the local air pressure, :math:`T` is the local air
     temperature, and :math:`el_a` is the apparent (corrected) solar elevation angle.
+
+    See Also
+    --------
+    solposx.refraction.spa
 
     References
     ----------
