@@ -38,6 +38,12 @@ Testing
 * The test values for the skyfield solar position function were updated to
   match skyfield version 1.54. (:issue:`148`, :pull:`150`)
 
+Documentation
+^^^^^^^^^^^^^
+* Add reference to the original paper that developed the refraction
+  algorithm used by the NLR SPA solar position algorith.
+  (:issue:`162`, :pull:`181`)
+
 
 1.0.1 - 2025-11-09
 -------------------
