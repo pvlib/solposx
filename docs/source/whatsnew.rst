@@ -7,7 +7,7 @@ The format is based on `Keep a Changelog <https://keepachangelog.com/en/1.0.0/>`
 and this project adheres to `Semantic Versioning <https://semver.org/spec/v2.0.0.html>`_.
 
 
-1.1.0 - upcoming
+2.0.0 - upcoming
 ----------------
 
 Bug fix
@@ -25,6 +25,9 @@ Changed
   dependency. (:pull:`146`)
 * Add support for correctly handling sub-second timestamp resolution in
   :py:func:`solposx.solarposition.usno`. (:issue:`156`, :pull:`157`)
+* Change non-standard input parameters to be keyword-only in
+  :py:func:`solposx.solarposition.michalsky`
+  (:pull:`174`)
 
 Added
 ^^^^^
