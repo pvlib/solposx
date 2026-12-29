@@ -12,6 +12,8 @@ and this project adheres to `Semantic Versioning <https://semver.org/spec/v2.0.0
 
 Bug fix
 ^^^^^^^
+* Accept dates throughout 2030 in :py:func:`solposx.solarposition.sg2`
+  by checking the UTC calendar year. (:issue:`175`)
 * Change the input parameter ``elevation`` to ``apparent_elevation`` in
   :py:func:`solposx.refraction.bennett`, reflecting that Bennett's
   refraction correction is calculated from apparent elevation.

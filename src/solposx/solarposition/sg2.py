@@ -71,14 +71,11 @@ def sg2(times, latitude, longitude, elevation=0, *, pressure=101325, temperature
     day = np.asarray(times_utc.day)  # this is day of month and not day of year
     hour = _fractional_hour(times_utc)
 
-    # year in decimal form
-    year_dec = year + (month - 0.5) / 12
-
     # parameters for calculating delta_t
     params_t = pd.DataFrame(
         np.array(
             [
-                [1975, 45.45, 1.067, -1 / 260, -1 / 718, 0, 0],  # [1980, 1986]
+                [1975, 45.45, 1.067, -1 / 260, -1 / 718, 0, 0],  # [1980, 1986)
                 [
                     2000,
                     63.86,
@@ -87,25 +84,18 @@ def sg2(times, latitude, longitude, elevation=0, *, pressure=101325, temperature
                     0.0017275,
                     6.518 * 10**-4,
                     2.374 * 10**-5,
-                ],  # [1986, 2005]
+                ],  # [1986, 2005)
                 [2000, 63.48, 0.2040, 0.005576, 0, 0, 0],  # [2005, 2030]
             ]
         ),
         columns=["y", "a_0", "a_1", "a_2", "a_3", "a_4", "a_5"],
     )
 
-    if (year_dec.min() < 1980) | (year_dec.max() > 2030):
+    if year.min() < 1980 or year.max() > 2030:
         raise ValueError("The algorithm is valid only between 1980 and 2030")
 
-    row = np.where(
-        (year_dec >= 1980) & (year_dec <= 1986),
-        0,
-        np.where(
-            (year_dec >= 1986) & (year_dec <= 2005),
-            1,
-            np.where((year_dec >= 2005) & (year_dec <= 2030), 2, np.nan),
-        ),
-    ).astype(int)
+    # Each new coefficient set takes effect in January of its first UTC year.
+    row = np.searchsorted([1986, 2005], year, side="right")
 
     # Look the coefficients up as numpy arrays; indexing a pandas Series by a
     # per-timestamp row array is a slow, index-aligning operation.
