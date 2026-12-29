@@ -755,6 +755,16 @@ def test_site_elevation_sg2():
     assert zero_elevation.iloc[0]['elevation'] == none_elevation.iloc[0]['elevation']
 
 
+def test_sg2_valid_year_boundaries():
+    # The last observation is already in 2031 in local time, but not in UTC.
+    times = pd.DatetimeIndex([
+        '1980-01-01 00:00', '2030-01-01 00:00', '2030-12-31 23:59',
+    ], tz='UTC').tz_convert('Europe/Paris')
+    result = sg2(times, latitude=50, longitude=10)
+    pd.testing.assert_index_equal(result.index, times)
+    assert np.isfinite(result.to_numpy()).all()
+
+
 def test_sg2_year_out_of_range():
     with pytest.raises(ValueError,
                        match='valid only between 1980 and 2030'):
