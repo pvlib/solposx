@@ -43,7 +43,7 @@ def shapiro(times, latitude, longitude, *, eccentricity_correction=True):
     ----------
     .. [1] F. R. Shapiro, "The position of the sun based on a simplified model,"
            Renewable Energy, vol. 184, pp. 176–181, Jan. 2022,
-           doi: 10.1016/j.renene.2021.11.084. 
+           :doi:`10.1016/j.renene.2021.11.084`.
     """
     times_utc = _pandas_to_utc(times)
 
