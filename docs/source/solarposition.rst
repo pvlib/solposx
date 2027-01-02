@@ -19,6 +19,7 @@ Algorithms that include an atmospheric refraction model also return
    solarposition.psa
    solarposition.sg2
    solarposition.sg2_c
+   solarposition.shapiro
    solarposition.skyfield
    solarposition.soltrack
    solarposition.spa
