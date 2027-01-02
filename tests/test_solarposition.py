@@ -8,6 +8,7 @@ from solposx.solarposition import noaa
 from solposx.solarposition import psa
 from solposx.solarposition import sg2
 from solposx.solarposition import sg2_c
+from solposx.solarposition import shapiro
 from solposx.solarposition import skyfield
 from solposx.solarposition import soltrack
 from solposx.solarposition import spa
@@ -241,6 +242,33 @@ def expected_sg2():
         [32.21696737, 32.24355729, 57.78303263, 57.75644271, 204.91857639],
         [32.2169674, 32.24355732, 57.7830326, 57.75644268, 204.91857639],
         [32.21696607, 32.24355599, 57.78303393, 57.75644401, 204.91857639],
+    ]
+    data = pd.DataFrame(data=values, columns=columns)
+    return data
+
+
+def expected_shapiro():
+    columns = ['elevation', 'zenith', 'azimuth']
+    values = [
+        [ 32.37616736,  57.62383264, 204.92634146],
+        [ 32.36369735,  57.63630265, 204.97272856],
+        [ 35.06938715,  54.93061285, 169.30209887],
+        [ 18.78452775,  71.21547225, 234.24800481],
+        [ 35.59916399,  54.40083601, 197.5992995 ],
+        [ -9.37650276,  99.37650276, 206.53721377],
+        [ 66.95506399,  23.04493601, 245.40531056],
+        [  9.37650276,  80.62349724, 326.93923022],
+        [ 49.98544488,  40.01455512, 326.38744532],
+        [ 35.51241165,  54.48758835, 175.32783891],
+        [-53.10153448, 143.10153448,  18.52321541],
+        [-53.10153448, 143.10153448,  18.52321541],
+        [ 32.6127485 ,  57.3872515 , 204.97541224],
+        [ 32.61274851,  57.38725149, 204.97541224],
+        [-23.32709019, 113.32709019,  79.39992533],
+        [  1.19087132,  88.80912868, 104.40460251],
+        [ 32.37616736,  57.62383264, 204.92634146],
+        [ 32.37616736,  57.62383264, 204.92634146],
+        [ 32.37616736,  57.62383264, 204.92634146]
     ]
     data = pd.DataFrame(data=values, columns=columns)
     return data
@@ -519,6 +547,7 @@ def _generate_solarposition_dataframe(inputs, algorithm, **kwargs):
     (psa, expected_psa_2020, {'coefficients': psa_2020_coefficients}),
     (sg2, expected_sg2, {}),
     (sg2_c, expected_sg2, {}),
+    (shapiro, expected_shapiro, {}),
     (skyfield, expected_skyfield, {}),
     (soltrack, expected_soltrack, {}),
     (soltrack, expected_soltrack_without_parallax, {"parallax_correction": False}),
